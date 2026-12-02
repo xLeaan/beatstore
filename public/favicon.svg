@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>beatsdrip</title>
+  <rect width="512" height="512" rx="112" fill="#070707"/>
+  <path d="M256 64C256 64 104 236 104 318a152 152 0 0 0 304 0C408 236 256 64 256 64Z" fill="#dfff00"/>
+  <g fill="#070707">
+    <rect x="178" y="285" width="36" height="96" rx="18"/>
+    <rect x="238" y="243" width="36" height="180" rx="18"/>
+    <rect x="298" y="285" width="36" height="96" rx="18"/>
+  </g>
+</svg>

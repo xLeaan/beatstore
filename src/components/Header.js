@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import '../styles/Header.css'
 import { MdOutlineMenu } from "react-icons/md";
 import { FaCartShopping } from 'react-icons/fa6';
-import { LuUser, LuLogOut } from 'react-icons/lu';
+import { LuUser, LuLogOut, LuDownload } from 'react-icons/lu';
 import CartBubble from './CartBuble';
 import { useUser } from '../context/UserContext';
 import { useCart } from '../context/CartContext';
@@ -53,9 +53,14 @@ export const Header = ({ toggleMenu, setActiveHeaderComponent }) => {
 
       <div className='iconos'>
         {user ? (
-          <span className='header-user'>
-            <LuUser /> {user.nombre}
-          </span>
+          <>
+            <button className='header-pill' onClick={() => setActiveHeaderComponent("Compras")}>
+              <LuDownload /> Mis compras
+            </button>
+            <span className='header-user'>
+              <LuUser /> {user.nombre}
+            </span>
+          </>
         ) : (
           <button className='header-pill' onClick={() => setActiveHeaderComponent("Perfil")}>
             + Iniciar sesión

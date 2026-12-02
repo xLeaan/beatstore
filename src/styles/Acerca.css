@@ -30,3 +30,35 @@
   margin: 0;
   color: var(--text-dim);
 }
+
+/* Créditos: franja discreta bajo las tarjetas, no es una card */
+.acerca-creditos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  max-width: 1100px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-strong);
+  animation: acerca-entrar 0.25s ease-out;
+}
+.acerca-creditos p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.acerca-creditos a {
+  margin-left: 4px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.2s, border-color 0.2s;
+}
+.acerca-creditos a:hover,
+.acerca-creditos a:focus-visible {
+  color: var(--lime);
+  border-color: var(--lime);
+}

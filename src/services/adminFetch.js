@@ -25,6 +25,11 @@ export async function adminFetch(ruta, { method = "GET", body } = {}) {
   });
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+  if (!res.ok) {
+    const error = new Error(data.error || `Error ${res.status}`);
+    error.status = res.status; // para que cada pantalla pueda traducir el error
+    error.mensajeServidor = data.error || null;
+    throw error;
+  }
   return data;
 }

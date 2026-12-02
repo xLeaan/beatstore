@@ -103,6 +103,10 @@
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
+.header-pill svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
 .header-pill:hover {
   background: var(--lime);
   border-color: var(--lime);

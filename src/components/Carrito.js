@@ -1,32 +1,59 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/Carrito.css";
 import { LuArrowLeft, LuTrash2 } from "react-icons/lu";
 import { useCart } from "../context/CartContext";
+import { useUser } from "../context/UserContext";
+import { crearPagoWompi } from "../services/pagoService";
 
 export const Carrito = ({ setActiveHeaderComponent }) => {
   const { cartItems, removeFromCart } = useCart();
+  const { user } = useUser();
   const total = cartItems.reduce((acc, item) => acc + (Number(item.precio) || 0), 0);
 
-  const pagarConEpayco = () => {
-  // console.log("EPAYCO KEY:", process.env.REACT_APP_PUBLIC_KEY_EPAYCO);
+  const [pagando, setPagando] = useState(false);
+  const [errorPago, setErrorPago] = useState("");
 
-  const handler = window.ePayco.checkout.configure({
-    key: process.env.REACT_APP_PUBLIC_KEY_EPAYCO,
-    test: true,
-  });
+  const pagarConWompi = async () => {
+    // Las compras quedan ligadas a la cuenta: solo su dueño puede descargarlas
+    if (!user) {
+      setActiveHeaderComponent("Perfil");
+      return;
+    }
+    if (!window.WidgetCheckout) {
+      setErrorPago("No se pudo cargar la pasarela de pago. Recarga la página.");
+      return;
+    }
 
-  handler.open({
-    name: "Compra de beats",
-    description: `Compra de ${cartItems.length} beats`,
-    amount: total,
-    currency: "cop",
-    country: "co",
-    tax: "0",
-    tax_base: total,
-    response: "http://localhost:3000/pago-confirmado",
-    confirmation: "http://localhost:5000/api/epayco/confirm",
-  });
-};
+    setPagando(true);
+    setErrorPago("");
+    try {
+      // El backend calcula el total con los precios reales, crea el pedido y firma la transacción
+      const datos = await crearPagoWompi(cartItems.map((item) => item.id_beat));
+
+      const checkout = new window.WidgetCheckout({
+        currency: datos.currency,
+        amountInCents: datos.amountInCents,
+        reference: datos.reference,
+        publicKey: datos.publicKey,
+        signature: { integrity: datos.integrity },
+        redirectUrl: `${window.location.origin}/pago-confirmado`,
+        customerData: {
+          email: user.email,
+          fullName: [user.nombre, user.apellido].filter(Boolean).join(" "),
+        },
+      });
+
+      // Si el widget termina sin redirigir, llevamos al usuario a la confirmación nosotros
+      checkout.open((resultado) => {
+        const id = resultado?.transaction?.id;
+        if (id) window.location.assign(`/pago-confirmado?id=${encodeURIComponent(id)}`);
+      });
+    } catch (err) {
+      setErrorPago(err.message);
+    } finally {
+      setPagando(false);
+    }
+  };
 
 
   return (
@@ -90,11 +117,17 @@ export const Carrito = ({ setActiveHeaderComponent }) => {
 
           <button
             className="btn btn-primary btn-block pagar-btn"
-            onClick={pagarConEpayco}
-            disabled={cartItems.length === 0}
+            onClick={pagarConWompi}
+            disabled={cartItems.length === 0 || pagando}
           >
-            Ir al pago →
+            {pagando ? "Preparando pago…" : user ? "Ir al pago →" : "Inicia sesión para pagar →"}
           </button>
+
+          {!user && cartItems.length > 0 && (
+            <p className="carrito-aviso">Tus compras quedan en tu cuenta para descargarlas cuando quieras.</p>
+          )}
+
+          {errorPago && <p className="carrito-error" role="alert">{errorPago}</p>}
 
           <button
             className="btn btn-block volver-btn"

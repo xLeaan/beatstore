@@ -1,0 +1,129 @@
+.pago-card {
+  max-width: 760px;
+  overflow: hidden;
+}
+
+.pago-mensaje {
+  margin: 0;
+  padding: 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pago-mensaje code {
+  color: var(--text);
+}
+
+.pago-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pago-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pago-item-num {
+  width: 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.pago-item-image {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.pago-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pago-item-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pago-item-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.pago-descargar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pago-pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.pago-nota {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 600px) {
+  .pago-item {
+    flex-wrap: wrap;
+  }
+  .pago-item-num {
+    display: none;
+  }
+  .pago-descargar {
+    width: 100%;
+    justify-content: center;
+  }
+  .pago-pie {
+    flex-direction: column;
+  }
+}
+
+.pago-mensaje p {
+  margin: 0 0 14px;
+}
+
+.pago-enlace {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--lime);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.compra-card {
+  margin-bottom: 16px;
+}
+.compra-fecha {
+  padding: 16px 20px 0;
+}
